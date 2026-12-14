@@ -359,6 +359,16 @@ async function main() {
     console.log('  [Causelist warn]', e.message);
   }
 
+  // Filter out causelist entries whose order for that date is already recorded,
+  // and if tomorrow's causelist is published, show only the latest upcoming date.
+  const tomorrowStr = istDateStr(1, '/');
+  let filteredUpcoming = upcoming.filter(u =>
+    !register.orders.some(o => o.c === u.caseNo && o.d === u.date)
+  );
+  if (filteredUpcoming.some(u => u.date === tomorrowStr)) {
+    filteredUpcoming = filteredUpcoming.filter(u => u.date === tomorrowStr);
+  }
+
   const nowIst = new Date(Date.now() + 5.5 * 3600 * 1000);
   const syncStamp = `${String(nowIst.getUTCDate()).padStart(2, '0')}/${String(nowIst.getUTCMonth() + 1).padStart(2, '0')}/${nowIst.getUTCFullYear()} ${String(nowIst.getUTCHours()).padStart(2, '0')}:${String(nowIst.getUTCMinutes()).padStart(2, '0')} IST`;
 
@@ -368,7 +378,7 @@ async function main() {
     lastCourtSync: new Date().toISOString(),
     lastCourtSyncDisplay: syncStamp,
     lastCauselistDate: istDateStr(1, '/'),
-    upcomingListed: upcoming
+    upcomingListed: filteredUpcoming
   };
 
   fs.writeFileSync(REG_PATH, JSON.stringify(register));
