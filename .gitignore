@@ -1,0 +1,6 @@
+# Large source & local-only files (462 existing PDFs are already hosted on Google Drive)
+source/
+pdfs/
+data/drive-existing.json
+node_modules/
+.DS_Store

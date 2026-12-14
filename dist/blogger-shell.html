@@ -1,0 +1,511 @@
+<style id="sbcr-style">#sbcr{--bg:#f5efe4;--paper:#fffdf8;--ink:#2a2118;--muted:#6d604f;--line:#e2d6c1;--brand:#6b1f1f;--brand-ink:#fff7ea;--gold:#b88a3a;--chip:#efe5d3;--ok:#2f6b3a;--okbg:#e2efe0;--warn:#87560f;--warnbg:#f7e9cf;--imp:#7a1d1d;--impbg:#f6e0da;--blue:#1f4f7a;--bluebg:#dfeaf5;--mark:#ffe08a;--shadow:0 1px 2px rgba(60,40,10,.06),0 6px 18px rgba(60,40,10,.06);
+background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Roboto,"Noto Sans",system-ui,-apple-system,sans-serif;text-align:left;border-radius:0;overflow-wrap:anywhere}
+@media (prefers-color-scheme:dark){#sbcr:not([data-theme=light]){--bg:#16120e;--paper:#211b15;--ink:#efe6d8;--muted:#b4a58f;--line:#3b3127;--brand:#e2a191;--brand-ink:#1c1410;--gold:#d9ad5f;--chip:#2e261e;--ok:#9fd3a6;--okbg:#20321e;--warn:#e9c37a;--warnbg:#3a2d15;--imp:#f1b3a4;--impbg:#41231d;--blue:#9cc4ea;--bluebg:#1c2b3a;--mark:#6b5313;--shadow:none}}
+#sbcr[data-theme=dark]{--bg:#16120e;--paper:#211b15;--ink:#efe6d8;--muted:#b4a58f;--line:#3b3127;--brand:#e2a191;--brand-ink:#1c1410;--gold:#d9ad5f;--chip:#2e261e;--ok:#9fd3a6;--okbg:#20321e;--warn:#e9c37a;--warnbg:#3a2d15;--imp:#f1b3a4;--impbg:#41231d;--blue:#9cc4ea;--bluebg:#1c2b3a;--mark:#6b5313;--shadow:none}
+#sbcr *{box-sizing:border-box}
+#sbcr a{color:var(--brand);text-decoration:none}
+#sbcr a:hover{text-decoration:underline}
+#sbcr button,#sbcr input,#sbcr select,#sbcr textarea{font:inherit;color:inherit}
+#sbcr mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
+#sbcr .w{max-width:1180px;margin:0 auto;padding:0 16px}
+#sbcr .hd{background:linear-gradient(180deg,#5c1b1b,#3d1111);color:#f7ead8;padding:22px 0 30px;border-bottom:4px solid var(--gold)}
+#sbcr .hd .k{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#e8cb92}
+#sbcr .hd h1{font:700 clamp(23px,3.6vw,34px)/1.15 Georgia,"Times New Roman",serif;margin:6px 0 4px;color:#fff6e8;border:0;padding:0}
+#sbcr .hd .s{color:#e7d6bd;font-size:13.5px}
+#sbcr .hd .row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+#sbcr .tog{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#f7ead8;border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+#sbcr .tog.on{background:#e8cb92;color:#3d1111;border-color:#e8cb92;font-weight:700}
+#sbcr .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:-20px;position:relative}
+@media (max-width:820px){#sbcr .stats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:480px){#sbcr .stats{grid-template-columns:repeat(2,1fr)}}
+#sbcr .stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 13px;box-shadow:var(--shadow);cursor:pointer;text-align:left;transition:border-color .12s,transform .12s}
+#sbcr .stat:hover{border-color:var(--gold);transform:translateY(-1px)}
+#sbcr .stat.on{border-color:var(--brand);box-shadow:inset 0 -3px 0 var(--brand),var(--shadow)}
+#sbcr .stat b{display:block;font:700 25px/1.1 Georgia,serif;color:var(--brand)}
+#sbcr .stat span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#sbcr .tabs{display:flex;gap:2px;margin:14px 0 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+#sbcr .tabs button{background:none;border:0;padding:9px 12px;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;font-size:14px}
+#sbcr .tabs button.on{color:var(--brand);border-color:var(--brand)}
+#sbcr .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px;box-shadow:var(--shadow)}
+#sbcr .bar .q{flex:1 1 280px;min-width:0;position:relative}
+#sbcr .bar .q input{width:100%;padding:10px 12px 10px 34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px}
+#sbcr .bar .q svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
+#sbcr select,#sbcr input[type=date],#sbcr input[type=text],#sbcr input[type=url],#sbcr input[type=number],#sbcr textarea{padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;max-width:100%}
+#sbcr .hint{font-size:12.5px;color:var(--muted)}
+#sbcr .count{font-size:13px;color:var(--muted);margin:2px 0 10px}
+#sbcr .list{display:flex;flex-direction:column;gap:8px}
+#sbcr .cr{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:150px 1fr 190px;gap:14px;align-items:start;cursor:pointer;box-shadow:var(--shadow);transition:border-color .12s}
+#sbcr .cr:hover{border-color:var(--gold)}
+#sbcr .cr .no{font:700 17px/1.2 Georgia,serif;color:var(--brand)}
+#sbcr .cr .tf{font-size:12px;color:var(--muted)}
+#sbcr .cr .pp{font-size:13.5px}
+#sbcr .cr .vs{font-size:11.5px;color:var(--muted);font-style:italic}
+#sbcr .cr .rt{text-align:right;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+#sbcr .snip{grid-column:2/-1;font-size:13px;background:var(--bg);border-left:3px solid var(--gold);padding:6px 10px;border-radius:0 6px 6px 0;color:var(--ink)}
+@media (max-width:700px){#sbcr .cr{grid-template-columns:1fr}#sbcr .cr .rt{text-align:left;align-items:flex-start;flex-direction:row;flex-wrap:wrap}#sbcr .snip{grid-column:1}}
+#sbcr .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#sbcr .chip{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--muted);font-weight:600;white-space:nowrap;line-height:1.5}
+#sbcr .chip.ok{background:var(--okbg);color:var(--ok)}
+#sbcr .chip.warn{background:var(--warnbg);color:var(--warn)}
+#sbcr .chip.imp{background:var(--impbg);color:var(--imp)}
+#sbcr .chip.blue{background:var(--bluebg);color:var(--blue)}
+#sbcr .btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:7px;font-size:13px;font-weight:600;border:1px solid var(--brand);color:var(--brand);background:transparent;cursor:pointer;white-space:nowrap;text-decoration:none!important}
+#sbcr .btn.solid{background:var(--brand);color:var(--brand-ink)}
+#sbcr .btn.ghost{border-color:var(--line);color:var(--muted)}
+#sbcr .btn.sm{padding:4px 8px;font-size:12px}
+#sbcr .btn:disabled{opacity:.5;cursor:default}
+#sbcr .more{display:block;margin:14px auto}
+#sbcr .grp{font:700 15px Georgia,serif;color:var(--muted);margin:16px 0 6px;padding-bottom:4px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between}
+#sbcr .or{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:92px 140px 1fr auto;gap:12px;align-items:center}
+#sbcr .or.J,#sbcr .or.F{border-left:4px solid var(--imp)}
+#sbcr .or .d{font-weight:700;font-variant-numeric:tabular-nums}
+#sbcr .or .c{font:700 15px Georgia,serif}
+#sbcr .or .j{font-size:12px;color:var(--muted)}
+#sbcr .or .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:760px){#sbcr .or{grid-template-columns:1fr 1fr}#sbcr .or .acts{grid-column:1/-1;justify-content:flex-start}}
+#sbcr .panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+#sbcr .panel h2{font:700 19px Georgia,serif;margin:0 0 10px;color:var(--brand);border:0;padding:0}
+#sbcr .panel h3{font:700 16px Georgia,serif;margin:0 0 8px;color:var(--ink);border:0;padding:0}
+#sbcr .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 18px}
+#sbcr .facts span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+#sbcr .facts b{font-weight:600}
+#sbcr .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){#sbcr .two{grid-template-columns:1fr}}
+#sbcr .back{display:inline-block;margin:2px 0 10px;font-weight:600;background:none;border:0;color:var(--brand);cursor:pointer;padding:0}
+#sbcr details{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+#sbcr summary{cursor:pointer;font-weight:600;color:var(--warn)}
+#sbcr .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+#sbcr .tbl th,#sbcr .tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#sbcr .tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#sbcr .scroll{overflow-x:auto}
+#sbcr .fam{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+#sbcr .fam .lk{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+#sbcr .fam .lk:last-child{border-bottom:0}
+#sbcr .fam .rel{color:var(--muted);font-size:12.5px;font-style:italic}
+#sbcr .cn{font:700 14px Georgia,serif;cursor:pointer;color:var(--brand)}
+#sbcr .cn.x{color:var(--muted);cursor:default}
+#sbcr .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;align-items:end}
+#sbcr .form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:600}
+#sbcr .form label.wide{grid-column:1/-1}
+#sbcr .form input,#sbcr .form select,#sbcr .form textarea{width:100%}
+#sbcr .msg{margin-top:8px;font-size:13px;padding:8px 10px;border-radius:8px;background:var(--okbg);color:var(--ok);display:none}
+#sbcr .msg.err{background:var(--impbg);color:var(--imp)}
+#sbcr .msg.on{display:block}
+#sbcr .note{background:var(--bluebg);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+#sbcr .empty{padding:30px;text-align:center;color:var(--muted)}
+#sbcr .ft{color:var(--muted);font-size:12.5px;padding:24px 0 36px;text-align:center}
+#sbcr .ov{position:fixed;inset:0;background:rgba(20,12,6,.55);z-index:99999;display:flex;align-items:stretch;justify-content:center;padding:16px}
+#sbcr .md{background:var(--paper);color:var(--ink);border-radius:12px;max-width:860px;width:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#sbcr .md .mh{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+#sbcr .md .mh b{font:700 17px Georgia,serif;color:var(--brand)}
+#sbcr .md .mb{padding:16px 20px;overflow:auto;flex:1}
+#sbcr .md pre{white-space:pre-wrap;font:14px/1.6 Georgia,"Times New Roman",serif;margin:0}
+#sbcr .md .mf{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+#sbcr .ed{display:none}
+#sbcr.edit .ed{display:revert}
+#sbcr.edit .or .ed,#sbcr.edit .acts .ed{display:inline-flex}
+#sbcr .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2a2118;color:#fff7ea;padding:9px 16px;border-radius:99px;font-size:13.5px;z-index:100000;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#sbcr .tl2 .arr{font-size:12.5px;color:var(--muted);padding:4px 0 4px 22px;font-style:italic}
+#sbcr .tl2 .cr{box-shadow:none}
+
+#sbcr .sync-bar{background:var(--warnbg);border:1px solid var(--gold);color:var(--ink);border-radius:10px;padding:10px 14px;margin:12px 0 0;font-size:13px;display:flex;flex-direction:column;gap:8px}
+#sbcr .sync-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#sbcr .sync-bar b{color:var(--brand)}
+#sbcr .cl-list{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--gold);padding-top:8px}
+#sbcr .cl-item{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--imp);border-radius:8px;padding:8px 11px;font-size:12.5px;display:flex;flex-direction:column;gap:3px}
+#sbcr .cl-item .cl-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#sbcr .cl-item .cl-no{background:var(--impbg);color:var(--imp);font-weight:700;padding:1px 8px;border-radius:99px;font-size:12px}
+#sbcr .cl-item .cl-rem{color:var(--muted);font-style:italic}
+</style>
+<div id="sbcr"></div>
+<script>window.SB_META={"bench":"Nagpur Bench","courtUrl":"https://bombayhighcourt.gov.in/bhc/","lastCourtSync":"2026-12-14T07:08:40.038Z","lastCourtSyncDisplay":"14/12/2026 12:38 IST","lastCauselistDate":"15/12/2026","upcomingListed":[{"date":"14/12/2026","caseNo":"WP/3006/2026","clNo":"45","bench":"HON'BLE JUSTICE NIVEDITA PRAKASH MEHTA (2263)","board":"Daily Main","stage":"FOR ADMISSION","remark":"FOR ADMN. / FURTHER ORDER ON INTERIM ORDER A/W PURSIS ST 1/26, 2/26. SHRI S M VAISHNAV, ADV. FOR R1/CAVETOR HAS NOT FILED REPLY AS YET. R2 SERVED. S/W, C/W ISSUED, COMPLIANCE AWAITED."}]};</script>
+<script type="text/plain" id="sbcr-base"></script>
+<script type="application/json" id="sbcr-extra">{}</script>
+<script>
+(function(){
+  var URL="https://script.google.com/macros/s/AKfycbw1eBQxmIm2XbW8YNus9Nw-hiOvZyp32ib5w5QNzJYHv5jFpn89ULv6SkyguT5UjFK1Ew/exec";
+  if(!URL)return;
+  window.__sbFeedCb=function(d){
+    try{
+      if(!window.SB_RELOAD){window.__SB_PENDING_FEED=d;return;}
+      if(d&&d.meta)window.SB_META=d.meta;
+      var b=document.getElementById('sbcr-base'),e=document.getElementById('sbcr-extra');
+      if(d&&d.baseB64&&b)b.textContent=d.baseB64;
+      if(d&&d.extra&&e)e.textContent=JSON.stringify(d.extra);
+      window.SB_RELOAD();
+    }catch(err){}
+  };
+  var s=document.createElement('script');
+  s.src=URL+(URL.indexOf('?')>=0?'&':'?')+(URL.indexOf('script.google.com')>=0?'callback=__sbFeedCb&_=':'_=')+Date.now();
+  s.async=false;
+  document.head.appendChild(s);
+})();
+</script>
+<script id="sbcr-app">(function(){
+'use strict';
+var ROOT=document.getElementById('sbcr');
+if(!ROOT)return;
+var EPDF={};try{EPDF=JSON.parse((document.getElementById('sbcr-pdfs')||{}).textContent||'{}');}catch(e){}
+function epdfBlob(id){var e=EPDF[id];if(!e)return null;var s=atob(e.d),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:'application/pdf'});}
+var BASE=null,EMB={},LOC={},TXT=[],TXTL=[];
+var CASES=[],ORD=[],LINKS=[],BYC={},ORDBYID={},BRS={},BRNAMES=[];
+var MAINT={WP:1,CP:1,LPA:1,SA:1,MCA:1,CRA:1};
+var EDIT=false,DB=null;
+var ST={view:'cases',c:null,q:'',yr:'',ty:'',side:'',sort:'filed',from:'',to:'',kind:'',otxt:false,lim:60,olim:150,lq:'',br:'',app:false};
+var KIND={J:'Judgment',F:'Final order',I:'Interim order'};
+var TF={WP:'Writ Petition',CAW:'Civil Application in WP',CP:'Contempt Petition',CAO:'Civil Application (Others)',CAZ:'Civil Application in LPA',MCA:'Misc. Civil Application',CA:'Civil Application',LPA:'Letters Patent Appeal',CAS:'Civil Application in SA',SA:'Second Appeal',CRA:'Civil Revision Application'};
+var RELS=['Connected matter (heard together)','Decided together in the same order','Application / contempt filed in','Filed in / arising from','Appeal against','Same subject / same school','Filed after (fresh petition on the same matter)','Filed after (refers to this earlier case)','Other'];
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function $(s,el){return (el||ROOT).querySelector(s);}
+function $$(s,el){return Array.prototype.slice.call((el||ROOT).querySelectorAll(s));}
+function dv(s){var m=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s||'');return m?+(m[3]+('0'+m[2]).slice(-2)+('0'+m[1]).slice(-2)):0;}
+function iso2d(s){var m=/(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]:'';}
+function d2iso(s){var m=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s||'');return m?m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2):'';}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function normC(s){s=String(s||'').toUpperCase().replace(/\s+/g,'').replace(/[-_.]/g,'/');var m=/^([A-Z]+)\/?0*(\d+)\/(\d{2,4})$/.exec(s);if(!m)return s;var y=m[3].length===2?'20'+m[3]:m[3];return m[1]+'/'+(+m[2])+'/'+y;}
+function toast(t){var x=document.createElement('div');x.className='toast';x.textContent=t;ROOT.appendChild(x);setTimeout(function(){x.remove();},2600);}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+function gunzipB64(b64){var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ if(typeof DecompressionStream==='undefined')return Promise.reject(new Error('This browser is too old to open the data. Please use a recent Chrome, Edge, Firefox or Safari.'));
+ var s=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));return new Response(s).text();}
+
+function idb(){return new Promise(function(res){try{var r=indexedDB.open('sbcr-register',1);r.onupgradeneeded=function(){var d=r.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('files'))d.createObjectStore('files');};r.onsuccess=function(){res(r.result);};r.onerror=function(){res(null);};}catch(e){res(null);}});}
+function dbOp(store,mode,fn){return new Promise(function(res){if(!DB)return res(null);try{var tx=DB.transaction(store,mode),st=tx.objectStore(store),rq=fn(st);tx.oncomplete=function(){res(rq&&rq.result!==undefined?rq.result:null);};tx.onerror=function(){res(null);};}catch(e){res(null);}});}
+function saveLoc(){return dbOp('kv','readwrite',function(s){return s.put(JSON.stringify(LOC),'extra');}).then(function(){lsSet('sbcr-extra-backup',JSON.stringify(LOC).length<4e6?JSON.stringify(LOC):'');});}
+function putFile(id,blob){return dbOp('files','readwrite',function(s){return s.put(blob,id);});}
+function getFile(id){return dbOp('files','readonly',function(s){return s.get(id);});}
+function delFile(id){return dbOp('files','readwrite',function(s){return s.delete(id);});}
+function fileKeys(){return dbOp('files','readonly',function(s){return s.getAllKeys();});}
+
+function emptyX(){return {orders:[],cases:[],edits:{},links:[],att:{},del:[]};}
+function normX(x){x=x||{};var e=emptyX();for(var k in e)if(x[k]==null)x[k]=e[k];return x;}
+function mergeX(a,b){var o=emptyX();['orders','cases','links'].forEach(function(k){var m={};(a[k]||[]).concat(b[k]||[]).forEach(function(it){m[it.id]=it;});o[k]=Object.keys(m).map(function(i){return m[i];});});
+ ['edits','att'].forEach(function(k){o[k]={};[a[k]||{},b[k]||{}].forEach(function(src){for(var i in src){if(!o[k][i]||(src[i].t||0)>=(o[k][i].t||0))o[k][i]=src[i];}});});
+ var dl={};(a.del||[]).concat(b.del||[]).forEach(function(x){dl[x]=1;});o.del=Object.keys(dl);return o;}
+
+function rebuild(){
+ var X=mergeX(EMB,LOC),del={};X.del.forEach(function(d){del[d]=1;});
+ CASES=BASE.cases.map(function(c){return Object.assign({},c,{base:true});});
+ X.cases.forEach(function(c){if(!del[c.id])CASES.push(Object.assign({lst:[],conn:[],appl:[],lc:[],pet:'',res:'',school:''},c,{base:false}));});
+ BYC={};CASES.forEach(function(c){BYC[c.c]=c;});
+ CASES.forEach(function(c){var ed=X.edits[c.c];if(ed){['st','disp','next','note','school'].forEach(function(k){if(ed[k]!=null&&ed[k]!=='')c[k]=ed[k];});if(ed.dsp!=null)c.dsp=ed.dsp;if(ed.br!=null){c.br=ed.br?ed.br.split('|'):[];c.brs='set by you';}}if(!c.br)c.br=[];});
+ var bn={};(BASE.branches||[]).forEach(function(b){bn[b]=1;});CASES.forEach(function(c){c.br.forEach(function(b){bn[b]=1;});});BRNAMES=Object.keys(bn).sort();
+ BRS={};BRNAMES.forEach(function(b){BRS[b]=CASES.filter(function(c){return c.br.indexOf(b)>=0;}).sort(function(a,b){return dv(a.filed)-dv(b.filed)||(+a.c.split('/')[1])-(+b.c.split('/')[1]);});});
+ ORD=[];ORDBYID={};
+ BASE.orders.forEach(function(o,i){if(del['b'+i])return;var x=Object.assign({},o,{id:'b'+i,user:false});ORD.push(x);});
+ X.orders.forEach(function(o){if(del[o.id])return;ORD.push(Object.assign({},o,{user:true}));});
+ ORD.forEach(function(o){ORDBYID[o.id]=o;var a=X.att[o.id];o.att=a||null;});
+ CASES.forEach(function(c){c.ords=[];});
+ ORD.forEach(function(o){var c=BYC[o.c];if(c)c.ords.push(o);});
+ CASES.forEach(function(c){c.ords.sort(function(a,b){return dv(b.d)-dv(a.d)||(b.sr||0)-(a.sr||0);});c.hay=null;});
+ LINKS=[];BASE.links.forEach(function(l,i){if(!del['L'+i])LINKS.push({id:'L'+i,a:l[0],b:l[1],rel:l[2],src:l[3],note:l[4]||'',user:false});});
+ X.links.forEach(function(l){if(!del[l.id])LINKS.push(Object.assign({},l,{src:'added by you',user:true}));});
+}
+function otext(o){if(o.tx!=null&&o.tx!==''&&typeof o.tx==='number')return TXT[o.tx]||'';return o.txt||'';}
+function otextL(o){if(typeof o.tx==='number')return TXTL[o.tx]||'';if(o.txtl==null)o.txtl=(o.txt||'').toLowerCase();return o.txtl;}
+function caseHay(c){if(!c.hay)c.hay=(c.c+' '+c.c.replace(/\//g,' ')+' '+(c.tf||'')+' '+(c.cnr||'')+' '+(c.pet||'')+' '+(c.res||'')+' '+(c.pa||'')+' '+(c.ra||'')+' '+(c.act||'')+' '+(c.st||'')+' '+(c.coram||'')+' '+(c.school||'')+' '+(c.note||'')+' '+(c.dist||'')+' '+c.ords.map(function(o){return o.d+' '+(o.j||'')+' '+(o.note||'')+' '+KIND[o.k];}).join(' ')).toLowerCase();return c.hay;}
+function disposed(c){return !!c.dsp;}
+function isImp(o){return o.k==='J'||o.k==='F';}
+
+function terms(q){var t=[],re=/"([^"]+)"|(\S+)/g,m;q=q.toLowerCase();while((m=re.exec(q)))t.push(m[1]||m[2]);return t;}
+function allIn(h,ts){for(var i=0;i<ts.length;i++)if(h.indexOf(ts[i])<0)return false;return true;}
+function hl(s,ts){s=E(s);if(!ts||!ts.length)return s;ts.forEach(function(t){if(t.length<2)return;var r=new RegExp('('+E(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');s=s.replace(r,'<mark>$1</mark>');});return s;}
+function snippet(text,low,ts){var i=low.indexOf(ts[0]);if(i<0)return '';var a=Math.max(0,i-90),b=Math.min(text.length,i+170);return (a>0?'… ':'')+hl(text.slice(a,b).replace(/\s+/g,' '),ts)+(b<text.length?' …':'');}
+function textHit(c,ts){for(var i=0;i<c.ords.length;i++){var o=c.ords[i],l=otextL(o);if(l&&allIn(l,ts))return o;}return null;}
+
+function statusChip(c){return disposed(c)?'<span class="chip ok">Disposed'+(c.disp?' · '+E(c.disp):'')+'</span>':'<span class="chip warn">Pending</span>';}
+function kindChip(o){return '<span class="chip '+(isImp(o)?'imp':'blue')+'">'+KIND[o.k]+'</span>';}
+function first(s){s=String(s||'');var m=s.match(/^.*?(AND ORS\.?|AND ORS|AND OTHERS|AND ANR\.?|AND ANOTHER|AND \d+ OT\w*)/i);return m?m[0]:s.slice(0,150);}
+function cn(id){return BYC[id]?'<a class="cn" data-case="'+E(id)+'">'+E(id)+'</a>':'<span class="cn x" title="Not in this register">'+E(id)+'</span>';}
+
+function sbSyncHtml(m){m=m||{};var up=m.upcomingListed||[];var h='<div class="sync-top"><span><b>Court Website Sync:</b> Updated as per <a href="https://bombayhighcourt.gov.in/bhc/" target="_blank" rel="noopener">Bombay High Court (Nagpur Bench)</a> up to <b>'+E(m.lastCourtSyncDisplay||'Offline')+'</b></span><span class="chip">'+(up.length?up.length+' listed on Causelist':'No case on today/tomorrow causelist')+'</span></div>';if(up.length){h+='<div class="cl-list">';up.forEach(function(u){h+='<div class="cl-item"><div class="cl-head">'+(u.clNo?'<span class="cl-no">CL. No. '+E(u.clNo)+'</span>':'')+'<a class="cn" data-case="'+E(u.caseNo)+'">'+E(u.caseNo)+'</a><span class="chip warn">'+E(u.date)+'</span>'+(u.board?'<span class="chip blue">'+E(u.board)+'</span>':'')+(u.stage?'<span class="chip">'+E(u.stage)+'</span>':'')+'</div>'+(u.bench?'<div><b>Bench / Court:</b> '+E(u.bench)+'</div>':'')+(u.remark?'<div class="cl-rem">'+E(u.remark)+'</div>':'')+'</div>';});h+='</div>';}return h;}
+function shell(){
+ ROOT.innerHTML='<header class="hd"><div class="w"><div class="row"><div><div class="k">ShahBabu Education Society, Patur</div><h1>High Court Case Register</h1><div class="s">Bombay High Court · Nagpur Bench · Petitions, orders &amp; judgments</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="tog" id="sbTheme" title="Switch Light / Dark theme">\u263d Theme</button><button class="tog" id="sbEdit" title="Show tools to add orders, upload PDFs and link cases">\u270e Edit mode: Off</button></div></div></div></header>'+
+ '<div class="w"><div class="stats"><button class="stat" data-v="cases"><b id="sTot">–</b><span>Total cases</span></button><button class="stat" data-v="pending"><b id="sPen">–</b><span>Pending</span></button><button class="stat" data-v="disposed"><b id="sDis">–</b><span>Disposed</span></button><button class="stat" data-v="orders"><b id="sOrd">–</b><span>Orders</span></button><button class="stat" data-v="judg"><b id="sJud">–</b><span>Judgments &amp; final</span></button></div>'+
+ '<div class="sync-bar" id="sbSyncBar">'+sbSyncHtml(window.SB_META)+'</div>'+
+ '<nav class="tabs"><button data-v="cases">All cases</button><button data-v="pending">Pending</button><button data-v="disposed">Disposed</button><button data-v="orders">Orders date-wise</button><button data-v="judg">Judgments &amp; final orders</button><button data-v="links">Linked cases</button><button data-v="after">Filed after (school-wise)</button><button data-v="add">Add / Upload</button></nav>'+
+ '<div class="bar" id="sbBar"><div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="sbQ" placeholder="Search case no., school, party, advocate, judge, or any word inside the orders…" autocomplete="off"></div><span id="sbF"></span></div>'+
+ '<main id="sbMain"><div class="empty">Loading cases…</div></main><div class="ft">Data from the Bombay High Court (Nagpur Bench) case status website and the downloaded order copies. Order text is for quick reference; rely on the certified copy for any official use.</div></div>';
+}
+
+function setEdit(on){EDIT=on;ROOT.classList.toggle('edit',on);var b=$('#sbEdit');b.classList.toggle('on',on);b.textContent='\u270e Edit mode: '+(on?'On':'Off');lsSet('sbcr-edit',on?'1':'0');}
+
+function stats(){$('#sTot').textContent=CASES.length;$('#sPen').textContent=CASES.filter(function(c){return !disposed(c);}).length;$('#sDis').textContent=CASES.filter(disposed).length;$('#sOrd').textContent=ORD.length;$('#sJud').textContent=ORD.filter(isImp).length;}
+
+function go(v,c,push){ST.view=v;ST.c=c||null;ST.lim=60;ST.olim=150;if(push!==false){var h='#sb='+v+(c?':'+encodeURIComponent(c):'');if(location.hash!==h){try{history.pushState(null,'',h);}catch(e){location.hash=h;}}}render();if(push!==false&&ROOT.getBoundingClientRect().top<0)ROOT.scrollIntoView();}
+function fromHash(){var m=/#sb=([a-z]+)(?::(.+))?/.exec(location.hash||'');if(m){ST.view=m[1];ST.c=m[2]?decodeURIComponent(m[2]):null;}else{ST.view='cases';ST.c=null;}render();}
+
+function filtersFor(v){
+ var yrs={},tys={};CASES.forEach(function(c){yrs[c.y]=1;tys[c.t]=1;});
+ var yo='<option value="">All years</option>'+Object.keys(yrs).sort(function(a,b){return b-a;}).map(function(y){return '<option'+(String(ST.yr)===y?' selected':'')+'>'+y+'</option>';}).join('');
+ var to='<option value="">All case types</option>'+Object.keys(tys).sort().map(function(t){return '<option value="'+t+'"'+(ST.ty===t?' selected':'')+'>'+t+' – '+E(TF[t]||t)+'</option>';}).join('');
+ if(v==='cases'||v==='pending'||v==='disposed'){
+  return '<select id="fYr">'+yo+'</select><select id="fTy">'+to+'</select><select id="fSide"><option value="">Any side</option>'+['Petitioner','Respondent','Both sides'].map(function(s){return '<option'+(ST.side===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select><select id="fSort"><option value="filed"'+(ST.sort==='filed'?' selected':'')+'>Newest filed first</option><option value="old"'+(ST.sort==='old'?' selected':'')+'>Oldest first</option><option value="next"'+(ST.sort==='next'?' selected':'')+'>Next hearing date</option><option value="last"'+(ST.sort==='last'?' selected':'')+'>Latest order first</option></select>';}
+
+ if(v==='after'){return '<select id="fBr"><option value="">All schools</option>'+BRNAMES.map(function(b){return '<option'+(ST.br===b?' selected':'')+'>'+E(b)+'</option>';}).join('')+'</select><label class="hint"><input type="checkbox" id="fApp"'+(ST.app?' checked':'')+'> Include civil applications</label>';}
+ if(v==='orders'||v==='judg'){
+  return '<label class="hint">From <input type="date" id="fFrom" value="'+E(ST.from)+'"></label><label class="hint">To <input type="date" id="fTo" value="'+E(ST.to)+'"></label>'+(v==='orders'?'<select id="fKind"><option value="">All orders</option><option value="J"'+(ST.kind==='J'?' selected':'')+'>Judgments</option><option value="F"'+(ST.kind==='F'?' selected':'')+'>Final orders</option><option value="I"'+(ST.kind==='I'?' selected':'')+'>Interim orders</option></select>':'')+'<select id="fTy">'+to+'</select><label class="hint"><input type="checkbox" id="fTxt"'+(ST.otxt?' checked':'')+'> Only with text</label>';}
+ return '';
+}
+
+function render(){
+ var v=ST.view;
+ $$('.tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v&&!ST.c);});
+ $$('.stat').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v&&!ST.c);});
+ var bar=$('#sbBar');bar.style.display=(ST.c||v==='add')?'none':'';
+ if(!ST.c){$('#sbF').outerHTML='<span id="sbF" style="display:contents">'+filtersFor(v)+'</span>';}
+ var m=$('#sbMain');
+ if(ST.c)return renderCase(m,ST.c);
+ if(v==='orders'||v==='judg')return renderOrders(m,v);
+ if(v==='links')return renderLinks(m);
+ if(v==='after')return renderAfter(m);
+ if(v==='add')return renderAdd(m);
+ return renderCases(m,v);
+}
+
+function caseRow(c,ts,hit){
+ var ni=c.ords.filter(isImp).length,lo=c.ords[0];
+ var r='<div class="cr" data-case="'+E(c.c)+'"><div><div class="no">'+hl(c.c,ts)+'</div><div class="tf">'+E(c.tf||TF[c.t]||c.t)+'</div><div class="tf">Filed '+E(c.filed||c.y)+'</div></div>'+
+ '<div class="pp"><div class="clip">'+hl(first(c.pet),ts)+'</div><div class="vs">versus</div><div class="clip">'+hl(first(c.res),ts)+'</div>'+(c.school?'<div class="tf clip" style="margin-top:3px">'+hl(c.school,ts)+'</div>':'')+'</div>'+
+ '<div class="rt">'+statusChip(c)+(c.side?'<span class="chip">Society: '+E(c.side)+'</span>':'')+'<span>'+c.ords.length+' order'+(c.ords.length===1?'':'s')+(ni?' · <b style="color:var(--imp)">'+ni+' final/judgment</b>':'')+'</span>'+(!disposed(c)&&c.next?'<span>Next date: <b>'+E(c.next)+'</b></span>':lo?'<span>Last order: '+E(lo.d)+'</span>':'')+'</div>';
+ if(hit)r+='<div class="snip"><b>Found in order of '+E(hit.d)+':</b> '+snippet(otext(hit),otextL(hit),ts)+'</div>';
+ return r+'</div>';
+}
+function renderCases(m,v){
+ var ts=terms(ST.q),hits={};
+ var L=CASES.filter(function(c){
+  if(v==='pending'&&disposed(c))return false;if(v==='disposed'&&!disposed(c))return false;
+  if(ST.yr&&String(c.y)!==String(ST.yr))return false;if(ST.ty&&c.t!==ST.ty)return false;if(ST.side&&c.side!==ST.side)return false;
+  if(ts.length){if(allIn(caseHay(c),ts))return true;var h=textHit(c,ts);if(h){hits[c.c]=h;return true;}return false;}
+  return true;});
+ var s=ST.sort;
+ L.sort(function(a,b){if(s==='old')return dv(a.filed)-dv(b.filed)||a.y-b.y;if(s==='next'){var x=dv(a.next)||99999999,y=dv(b.next)||99999999;return x-y;}if(s==='last')return dv(b.ords[0]&&b.ords[0].d)-dv(a.ords[0]&&a.ords[0].d);return dv(b.filed)-dv(a.filed)||b.y-a.y;});
+ var title=v==='pending'?'pending cases':v==='disposed'?'disposed cases':'cases';
+ var h='<p class="count">'+L.length+' '+title+(ts.length?' matching “'+E(ST.q)+'”':'')+(Object.keys(hits).length?' · '+Object.keys(hits).length+' found inside order text':'')+'</p>';
+ h+=L.length?'<div class="list">'+L.slice(0,ST.lim).map(function(c){return caseRow(c,ts,hits[c.c]);}).join('')+'</div>':'<div class="empty">No cases match. Try fewer words, or a different filter.</div>';
+ if(L.length>ST.lim)h+='<button class="btn more" id="sbMore">Show more ('+(L.length-ST.lim)+' left)</button>';
+ m.innerHTML=h;
+}
+
+function orderRow(o,ts,showCase){
+ var c=BYC[o.c],has=!!otext(o),att=o.att;
+ var h='<div class="or '+o.k+'"><span class="d">'+E(o.d||'—')+'</span>'+(showCase?'<a class="c" data-case="'+E(o.c)+'">'+hl(o.c,ts)+'</a>':'<span>'+kindChip(o)+'</span>')+
+ '<div>'+(showCase?kindChip(o)+' ':'')+(o.user?'<span class="chip">Added by you</span> ':'')+'<div class="j">'+E(o.j||'')+(o.np?' · '+o.np+' page'+(o.np>1?'s':''):'')+'</div>'+(o.note?'<div style="font-size:13px">'+hl(o.note,ts)+'</div>':'')+(showCase&&c?'<div class="j clip">'+E(first(c.pet))+' <i>vs</i> '+E(first(c.res))+'</div>':'')+(ts&&ts.length&&has&&allIn(otextL(o),ts)?'<div class="snip" style="margin-top:6px">'+snippet(otext(o),otextL(o),ts)+'</div>':'')+'</div>'+
+ '<div class="acts">'+(has?'<button class="btn sm solid" data-read="'+o.id+'">Read order</button>':'<span class="hint">No text yet</span>')+
+ (EPDF[o.id]?'<button class="btn sm" data-pdf="'+o.id+'">Open PDF</button><button class="btn sm" data-dlpdf="'+o.id+'">\u2b07 Download PDF</button>':(att&&(att.link||att.file)?'<button class="btn sm" data-pdf="'+o.id+'">Open PDF</button>'+(att.dl?'<a class="btn sm" href="'+E(att.dl)+'" target="_blank" rel="noopener">\u2b07 Download PDF</a>':''):''))+
+ '<button class="btn sm ghost ed" data-attach="'+o.id+'">'+(att&&(att.link||att.file)?'Change PDF':'Attach PDF')+'</button>'+
+ (o.user?'<button class="btn sm ghost ed" data-delo="'+o.id+'">Delete</button>':'')+'</div></div>';
+ return h;
+}
+function renderOrders(m,v){
+ var ts=terms(ST.q),f=ST.from?+ST.from.replace(/-/g,''):0,t=ST.to?+ST.to.replace(/-/g,''):0;
+ var L=ORD.filter(function(o){var x=dv(o.d);if(v==='judg'&&!isImp(o))return false;if(v==='orders'&&ST.kind&&o.k!==ST.kind)return false;if(f&&x<f)return false;if(t&&x>t)return false;if(ST.ty&&o.c.split('/')[0]!==ST.ty)return false;if(ST.otxt&&!otext(o))return false;
+  if(ts.length){var c=BYC[o.c];var hay=(o.c+' '+o.c.replace(/\//g,' ')+' '+o.d+' '+(o.j||'')+' '+(o.note||'')+' '+KIND[o.k]+' '+(c?(c.pet+' '+c.res+' '+(c.school||'')):'')).toLowerCase();if(!allIn(hay,ts)&&!allIn(otextL(o),ts))return false;}return true;});
+ L.sort(function(a,b){return dv(b.d)-dv(a.d)||(a.c<b.c?-1:1);});
+ var h='<p class="count">'+L.length+' '+(v==='judg'?'judgments &amp; final orders':'orders')+(ts.length?' matching “'+E(ST.q)+'”':'')+' · newest first</p>';
+ if(v==='judg')h='<div class="note">This page lists judgments and the orders that finally decided a case (disposed, allowed, dismissed or withdrawn). Interim orders are on the “Orders date-wise” page.</div>'+h;
+ if(!L.length){m.innerHTML=h+'<div class="empty">No orders match.</div>';return;}
+ var cur='',out=[];L.slice(0,ST.olim).forEach(function(o){var x=dv(o.d),g=x?MONTHS[Math.floor(x/100)%100-1]+' '+Math.floor(x/10000):'No date';if(g!==cur){cur=g;var n=L.filter(function(y){var z=dv(y.d);return (z?MONTHS[Math.floor(z/100)%100-1]+' '+Math.floor(z/10000):'No date')===g;}).length;out.push('<div class="grp"><span>'+g+'</span><span>'+n+'</span></div>');}out.push(orderRow(o,ts,true));});
+ h+='<div class="list">'+out.join('')+'</div>';
+ if(L.length>ST.olim)h+='<button class="btn more" id="sbMoreO">Show more ('+(L.length-ST.olim)+' left)</button>';
+ m.innerHTML=h;
+}
+
+function linksOf(id){return LINKS.filter(function(l){return l.a===id||l.b===id;});}
+function linkLine(l,self){var other=l.a===self?l.b:l.a,dir=l.a===self;var rel=l.rel;
+ return '<div class="lk">'+(self?'':cn(l.a)+' ')+'<span class="rel">'+(self?(dir?E(rel)+' →':'← '+E(rel)):E(rel)+' →')+'</span> '+cn(self?other:l.b)+(BYC[self?other:l.b]?' '+statusChip(BYC[self?other:l.b]):'')+(l.note?' <span class="hint">('+E(l.note)+')</span>':'')+' <span class="chip">'+E(l.src)+'</span><button class="btn sm ghost ed" data-dell="'+E(l.id)+'">Remove</button></div>';}
+function caseOptions(){return CASES.map(function(c){return '<option value="'+E(c.c)+'">'+E(first(c.pet).slice(0,60))+'</option>';}).join('');}
+function linkForm(pre){return '<div class="form" data-linkform="1"><label>Case<input type="text" list="sbCL" class="lA" value="'+E(pre||'')+'" placeholder="e.g. WP/1487/2026"></label><label>Relation<select class="lR">'+RELS.map(function(r){return '<option>'+E(r)+'</option>';}).join('')+'</select></label><label>Linked case<input type="text" list="sbCL" class="lB" placeholder="e.g. CP/323/2026"></label><label>Note (optional)<input type="text" class="lN" placeholder="Why they are linked"></label><label><button class="btn solid" data-addlink="1">Link cases</button></label></div><datalist id="sbCL">'+caseOptions()+'</datalist><div class="msg"></div>';}
+function renderLinks(m){
+ var ts=terms(ST.q);
+ var par={};function f(x){while(par[x]&&par[x]!==x)x=par[x]=par[par[x]]||par[x];return x;}function u(a,b){par[a]=par[a]||a;par[b]=par[b]||b;par[f(a)]=f(b);}
+ LINKS.forEach(function(l){u(l.a,l.b);});
+ var fam={};LINKS.forEach(function(l){var r=f(l.a);(fam[r]=fam[r]||[]).push(l);});
+ var F=Object.keys(fam).map(function(k){var ls=fam[k],ids={};ls.forEach(function(l){ids[l.a]=1;ids[l.b]=1;});return {ls:ls,ids:Object.keys(ids)};});
+ if(ts.length)F=F.filter(function(x){var h=x.ids.map(function(i){var c=BYC[i];return i+' '+(c?caseHay(c).slice(0,600):'');}).join(' ').toLowerCase()+' '+x.ls.map(function(l){return l.rel+' '+(l.note||'');}).join(' ').toLowerCase();return allIn(h,ts);});
+ F.sort(function(a,b){var la=Math.max.apply(null,a.ids.map(function(i){return BYC[i]?dv(BYC[i].filed):0;})),lb=Math.max.apply(null,b.ids.map(function(i){return BYC[i]?dv(BYC[i].filed):0;}));return lb-la;});
+ var h='<div class="panel ed"><h2>Link two cases</h2><p class="hint" style="margin-top:0">Use this to connect a disposed case with a running one, a contempt petition with its writ petition, or any cases about the same school or issue. Case numbers not in this register can be typed too.</p>'+linkForm('')+'</div>';
+ h+='<div class="note">Cases are grouped into families: every case in a group is connected to the others by court records, by the order text, or by links you added. '+(EDIT?'':'Turn on <b>Edit mode</b> (top right) to add your own links.')+'</div>';
+ h+='<p class="count">'+F.length+' groups of linked cases · '+LINKS.length+' links</p>';
+ h+='<div class="list">'+F.map(function(x){var inReg=x.ids.filter(function(i){return BYC[i];}).length,pen=x.ids.filter(function(i){return BYC[i]&&!disposed(BYC[i]);}).length;return '<div class="fam"><div class="row" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px"><b style="font-family:Georgia,serif">'+x.ids.length+' cases</b><span class="hint">'+inReg+' in this register · '+(pen?'<b style="color:var(--warn)">'+pen+' pending</b>':'none pending')+'</span></div>'+x.ls.map(function(l){return linkLine(l,null);}).join('')+'</div>';}).join('')+'</div>';
+ m.innerHTML=h;
+}
+
+
+function brOf(c){return c.br||[];}
+function neighbours(c,b){var L=BRS[b]||[],main=MAINT[c.t];var M=L.filter(function(x){return main?MAINT[x.t]:true;});var i=M.indexOf(c);return {prev:i>0?M[i-1]:null,next:i>=0&&i<M.length-1?M[i+1]:null};}
+function miniCase(x){return x?cn(x.c)+' <span class="hint">filed '+E(x.filed||x.y)+'</span> '+statusChip(x):'<span class="hint">—</span>';}
+function afterPanel(c){var bs=brOf(c);var tl=LINKS.filter(function(l){return /^Filed after/.test(l.rel)&&(l.a===c.c||l.b===c.c);});
+ var h='<div class="panel"><h2>Filed before / after</h2>';
+ if(!bs.length&&!tl.length)h+='<p class="hint" style="margin-top:0">School not identified for this case.'+(EDIT?' Set it under <a data-editcase="'+E(c.c)+'">Update status</a> to place it in a school timeline.':'')+'</p>';
+ bs.forEach(function(b){var n=neighbours(c,b);h+='<div class="lk" style="display:block;padding:6px 0;border-bottom:1px dashed var(--line)"><div style="font-weight:600;margin-bottom:4px">'+E(b)+(c.brs&&c.brs!=='name'?' <span class="chip">from '+E(c.brs)+'</span>':'')+' <a class="hint" data-brview="'+E(b)+'">see full timeline →</a></div><div class="hint">Filed just before this:</div><div>'+miniCase(n.prev)+'</div><div class="hint" style="margin-top:4px">Filed next after this:</div><div>'+miniCase(n.next)+'</div></div>';});
+ if(tl.length)h+='<div style="margin-top:8px"><div class="hint">Filed after – common teachers / parties, order text, or your own links:</div>'+tl.map(function(l){return linkLine(l,c.c);}).join('')+'</div>';
+ return h+'</div>';}
+function renderAfter(m){var ts=terms(ST.q);var bs=ST.br?[ST.br]:BRNAMES;
+ var h='<div class="note">Each school’s petitions in the order they were filed. Each case is shown <b>filed after</b> the one above it. The school is read from the case papers (school name or headmaster’s name). If a case is in the wrong group, fix it with <b>Update status</b> in Edit mode. Links like “refers to this earlier case” come from the order text.</div>';
+ var total=0;
+ bs.forEach(function(b){var L=(BRS[b]||[]).filter(function(c){return ST.app||MAINT[c.t];});if(ts.length)L=L.filter(function(c){return allIn(caseHay(c),ts);});if(!L.length)return;total+=L.length;
+  h+='<div class="panel"><h2>'+E(b)+' <span class="hint" style="font:13px system-ui">'+L.length+' cases · '+L.filter(function(c){return !disposed(c);}).length+' pending</span></h2><div class="tl2">'+L.map(function(c,i){var refs=LINKS.filter(function(l){return /^Filed after/.test(l.rel)&&l.a===c.c;});
+   return (i?'<div class="arr">↓ filed after '+E(L[i-1].c)+'</div>':'')+'<div class="cr" data-case="'+E(c.c)+'" style="grid-template-columns:150px 1fr 190px"><div><div class="no">'+hl(c.c,ts)+'</div><div class="tf">Filed '+E(c.filed||c.y)+'</div><div class="tf">'+E(c.tf||TF[c.t]||'')+'</div></div><div class="pp"><div class="clip">'+E(first(c.pet))+'</div><div class="vs">versus</div><div class="clip">'+E(first(c.res))+'</div>'+(refs.length?'<div class="tf" style="margin-top:4px;color:var(--imp)">'+refs.map(function(l){return '↑ Filed after '+E(l.b)+' – '+E(l.rel.replace(/^Filed after \(|\)$/g,''))+(l.note?': '+E(l.note):'');}).join('<br>')+'</div>':'')+'</div><div class="rt">'+statusChip(c)+'<span>'+c.ords.length+' orders</span>'+(!disposed(c)&&c.next?'<span>Next date: <b>'+E(c.next)+'</b></span>':'')+'</div></div>';}).join('')+'</div></div>';});
+ var un=CASES.filter(function(c){return !c.br.length&&MAINT[c.t];});
+ h='<p class="count">'+total+' cases placed in '+bs.length+' school timeline'+(bs.length>1?'s':'')+'</p>'+h;
+ if(!ST.br)h+='<details class="panel"><summary>School not identified ('+un.length+' cases, mostly older society-level petitions)</summary><div class="list" style="margin-top:8px">'+un.sort(function(a,b){return dv(a.filed)-dv(b.filed);}).map(function(c){return caseRow(c,ts,null);}).join('')+'</div></details>';
+ m.innerHTML=h;}
+function renderCase(m,id){
+ var c=BYC[id];if(!c){m.innerHTML='<button class="back" data-back="1">← Back</button><div class="empty">Case '+E(id)+' is not in this register.</div>';return;}
+ function F(k,v){return v?'<div><span>'+k+'</span><b>'+E(v)+'</b></div>':'';}
+ var imp=c.ords.filter(isImp),ls=linksOf(c.c);
+ var h='<button class="back" data-back="1">← Back to list</button>';
+ h+='<div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0;font-size:26px">'+E(c.c)+'</h2><div>'+statusChip(c)+' '+(c.side?'<span class="chip">Society: '+E(c.side)+'</span>':'')+(c.base?'':' <span class="chip">Added by you</span>')+'</div></div><div class="hint" style="margin:2px 0 14px">'+E(c.tf||TF[c.t]||'')+' · Bombay High Court, Nagpur Bench</div><div class="facts">'+F('CNR No.',c.cnr)+F('Filed on',c.filed)+F('Registered',c.reg)+F('Status',c.st)+F('Disposal date',c.disp)+F('Next hearing',disposed(c)?'':c.next)+F('Last listed',c.last)+F('Stage',c.stage)+F('District',c.dist)+F('Under Section',c.sec)+'</div>'+(c.mm?'<p class="hint" style="margin:12px 0 0"><b>Main matter:</b> '+E(c.mm)+'</p>':'')+(c.act?'<p class="hint" style="margin:12px 0 0"><b>Act:</b> '+E(c.act)+'</p>':'')+(c.coram?'<p class="hint" style="margin:4px 0 0"><b>Last coram:</b> '+E(c.coram)+'</p>':'')+(c.school?'<p class="hint" style="margin:4px 0 0"><b>School / college:</b> '+E(c.school)+'</p>':'')+(c.note?'<p style="margin:8px 0 0"><b>Note:</b> '+E(c.note)+'</p>':'')+
+ '<div class="ed" style="margin-top:12px"><button class="btn sm" data-addorder="'+E(c.c)+'">+ Add new order / judgment</button> <button class="btn sm ghost" data-editcase="'+E(c.c)+'">Update status / next date</button></div></div>';
+ h+='<div class="two"><div class="panel"><h3>Petitioner(s)</h3><div>'+E(c.pet||'—')+'</div><p class="hint"><b>Advocate:</b> '+E(c.pa||'—')+'</p></div><div class="panel"><h3>Respondent(s)</h3><div>'+E(c.res||'—')+'</div><p class="hint"><b>Advocate:</b> '+E(c.ra||'—')+'</p></div></div>';
+ h+=afterPanel(c);
+ h+='<div class="panel"><h2>Linked cases ('+ls.length+')</h2>'+(ls.length?'<div class="fam" style="box-shadow:none;border:0;padding:0">'+ls.map(function(l){return linkLine(l,c.c);}).join('')+'</div>':'<p class="hint">No linked cases yet.</p>')+'<details class="ed"><summary>Link this case with another case</summary>'+linkForm(c.c)+'</details></div>';
+ if(imp.length)h+='<div class="panel" style="border-color:var(--imp)"><h2>Judgments &amp; final orders</h2><div class="list">'+imp.map(function(o){return orderRow(o,null,false);}).join('')+'</div></div>';
+ h+='<div class="panel"><h2>All orders, newest first ('+c.ords.length+')</h2>'+(c.ords.length?'<div class="list">'+c.ords.map(function(o){return orderRow(o,null,false);}).join('')+'</div>':'<p class="hint">No orders recorded yet.</p>');
+ var T=function(t,hd,rows){return rows&&rows.length?'<details><summary>'+t+' ('+rows.length+')</summary><div class="scroll"><table class="tbl"><tr>'+hd.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+E(x)+'</td>';}).join('')+'</tr>';}).join('')+'</table></div></details>':'';};
+ var X=function(t,rows){return rows&&rows.length?'<details><summary>'+t+' ('+rows.length+')</summary><ul>'+rows.map(function(r){return '<li>'+E(r)+'</li>';}).join('')+'</ul></details>':'';};
+ h+=T('Hearing history',['Date','Coram','Remark'],c.lst)+X('Connected matters (court record)',c.conn)+X('Application cases (court record)',c.appl)+X('Lower court details',c.lc)+'</div>';
+ m.innerHTML=h;window.scrollTo&&ROOT.getBoundingClientRect().top<0&&ROOT.scrollIntoView();
+}
+
+function modal(title,body,foot){var ov=document.createElement('div');ov.className='ov';ov.innerHTML='<div class="md" role="dialog" aria-modal="true"><div class="mh"><div>'+title+'</div><button class="btn sm ghost" data-close="1">Close ✕</button></div><div class="mb">'+body+'</div>'+(foot?'<div class="mf">'+foot+'</div>':'')+'</div>';ROOT.appendChild(ov);ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('[data-close]'))ov.remove();});return ov;}
+function readOrder(id){var o=ORDBYID[id];if(!o)return;var c=BYC[o.c],ts=terms(ST.q),tx=otext(o);
+ var ov=modal('<b>'+E(o.c)+' · '+E(o.d)+'</b><div class="hint">'+KIND[o.k]+(o.j?' · '+E(o.j):'')+'</div>','<pre>'+hl(tx,ts)+'</pre>','<span class="hint">'+(c?E(first(c.pet))+' vs '+E(first(c.res)):'')+'</span><span>'+(o.att&&(o.att.link||o.att.file)?'<button class="btn sm" data-pdf="'+o.id+'">Open PDF</button> ':'')+'<button class="btn sm" data-copy="1">Copy text</button> <button class="btn sm solid" data-case="'+E(o.c)+'" data-close="1">Open case</button></span>');
+ ov.querySelector('[data-copy]').onclick=function(){try{navigator.clipboard.writeText(tx);toast('Order text copied');}catch(e){}};
+ var mk=ov.querySelector('mark');if(mk)setTimeout(function(){mk.scrollIntoView({block:'center'});},50);}
+function dlPdf(id){var eb=epdfBlob(id);if(!eb)return;var u=URL.createObjectURL(eb),a=document.createElement('a');a.href=u;a.download=EPDF[id].n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},30000);}
+function openPdf(id){var eb=epdfBlob(id);if(eb){var eu=URL.createObjectURL(eb);window.open(eu,'_blank');setTimeout(function(){URL.revokeObjectURL(eu);},60000);return;}var o=ORDBYID[id];if(!o||!o.att)return;if(o.att.file){getFile(o.id).then(function(b){if(!b){if(o.att.link)window.open(o.att.link,'_blank','noopener');else toast('This PDF was saved on another computer or browser.');return;}var u=URL.createObjectURL(b);window.open(u,'_blank');setTimeout(function(){URL.revokeObjectURL(u);},60000);});}else if(o.att.link)window.open(o.att.link,'_blank','noopener');}
+
+var PDFJS=null;
+function loadPdfJs(){if(PDFJS)return PDFJS;PDFJS=new Promise(function(res,rej){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=function(){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res(window.pdfjsLib);}catch(e){rej(e);}};s.onerror=function(){PDFJS=null;rej(new Error('pdf reader could not load'));};document.head.appendChild(s);});return PDFJS;}
+function pdfText(file){return loadPdfJs().then(function(lib){return file.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise;}).then(function(pdf){var n=pdf.numPages,ps=[];for(var i=1;i<=n;i++)ps.push(pdf.getPage(i).then(function(p){return p.getTextContent().then(function(t){var out='',lastY=null;t.items.forEach(function(it){var y=it.transform?it.transform[5]:null;if(lastY!==null&&y!==null&&Math.abs(y-lastY)>2)out+='\n';else if(out&&!/\s$/.test(out))out+=' ';out+=it.str;lastY=y;});return out;});}));return Promise.all(ps).then(function(a){return {text:a.join('\n\n'),pages:n};});});});}
+function guessFrom(text){var g={};var m=/CNR\s*No\.?\s*:?\s*(HCBM\w+)/i.exec(text);if(m){CASES.forEach(function(c){if(c.cnr===m[1])g.c=c.c;});}
+ if(!g.c){var head=text.slice(0,1500).toUpperCase(),best=null;CASES.forEach(function(c){var p=c.c.split('/');var re=new RegExp('NO\\.?\\s*'+p[1]+'\\s*(?:/|OF)\\s*'+p[2]);if(re.test(head)){var full={WP:'WRIT PETITION',CP:'CONTEMPT',CAW:'CIVIL APPLICATION',LPA:'PATENT',SA:'SECOND APPEAL',MCA:'MISC'}[p[0]]||p[0];var at=head.search(re);if(head.slice(Math.max(0,at-60),at).indexOf(full)>=0&&(!best||at<best.at))best={c:c.c,at:at};}});if(best)g.c=best.c;}
+ var d=/DATE[D]?\s*[:\-]?\s*(\d{1,2})(?:ST|ND|RD|TH)?[\s.\/-]+([A-Z]+|\d{1,2})[,\s.\/-]+(\d{4})/i.exec(text);
+ if(!d){var d2=/DATE[D]?\s*[:\-]?\s*([A-Z]{3,9})\.?\s+(\d{1,2})(?:ST|ND|RD|TH)?,?\s*(\d{4})/i.exec(text);if(d2)d=[d2[0],d2[2],d2[1],d2[3]];}
+ if(d){var mo=isNaN(+d[2])?MONTHS.findIndex(function(x){return x.slice(0,3).toUpperCase()===d[2].slice(0,3).toUpperCase();})+1:+d[2];if(mo>0)g.d=('0'+d[1]).slice(-2)+'/'+('0'+mo).slice(-2)+'/'+d[3];}
+ if(/^\s*(ORAL\s+)?JUDGE?MENT\b/m.test(text.slice(0,3000)))g.k='J';else if(/(stands? disposed|disposed of|is dismissed|are dismissed|rule (is )?made absolute|dismissed as withdrawn|stands? closed)/i.test(text.slice(-1800)))g.k='F';
+ return g;}
+
+function attachDialog(id){var o=ORDBYID[id];if(!o)return;
+ var ov=modal('<b>Attach PDF · '+E(o.c)+' · '+E(o.d)+'</b>','<div class="form"><label class="wide">Choose the PDF from this computer<input type="file" accept="application/pdf,.pdf" class="aF"></label><label class="wide">or paste a Google Drive / website link (works for every visitor once you publish)<input type="url" class="aL" placeholder="https://drive.google.com/…" value="'+E(o.att&&o.att.link||'')+'"></label></div><p class="hint">A file chosen here is kept in this browser on this computer. To show the PDF to blog visitors, upload it to Google Drive, set sharing to “Anyone with the link”, and paste the link above.</p><div class="msg"></div>','<span></span><span>'+(o.att?'<button class="btn sm ghost" data-rm="1">Remove PDF</button> ':'')+'<button class="btn solid" data-save="1">Save</button></span>');
+ var msg=ov.querySelector('.msg');
+ if(ov.querySelector('[data-rm]'))ov.querySelector('[data-rm]').onclick=function(){delete LOC.att[o.id];LOC.att[o.id]={link:'',file:false,t:Date.now()};delFile(o.id);saveLoc().then(function(){rebuild();ov.remove();render();toast('PDF removed');});};
+ ov.querySelector('[data-save]').onclick=function(){var f=ov.querySelector('.aF').files[0],l=ov.querySelector('.aL').value.trim();
+  if(!f&&!l){msg.className='msg err on';msg.textContent='Choose a PDF or paste a link.';return;}
+  var a={link:l,file:!!f,name:f?f.name:'',t:Date.now()};
+  var p=f?putFile(o.id,f):Promise.resolve();
+  msg.className='msg on';msg.textContent='Saving…';
+  p.then(function(){if(f&&!otext(o)&&o.user){return pdfText(f).then(function(r){var uo=LOC.orders.filter(function(x){return x.id===o.id;})[0];if(uo){uo.txt=r.text;uo.np=r.pages;}}).catch(function(){});}}).then(function(){LOC.att[o.id]=a;return saveLoc();}).then(function(){rebuild();ov.remove();render();toast('PDF saved');});};}
+
+function renderAdd(m){
+ if(!EDIT){m.innerHTML='<div class="panel"><h2>Add orders, upload PDFs and update cases</h2><p>These tools are hidden while <b>Edit mode</b> is off, so blog visitors only see the register.</p><button class="btn solid" data-edit-on="1">Turn on Edit mode</button></div>';return;}
+ var to=Object.keys(TF).map(function(t){return '<option value="'+t+'">'+t+' – '+E(TF[t])+'</option>';}).join('');
+ var h='<div class="note"><b>How saving works:</b> everything you add here is saved in this browser straight away. Blog visitors see it only after you click <b>Download updated blog file</b> (at the bottom) and paste the new file into your blog. PDFs chosen from your computer stay on this computer; for visitors, use Google Drive links.</div>';
+ h+='<div class="panel" id="sbAddOrder"><h2>Add a new order or judgment</h2><div class="form"><label class="wide">Order PDF (optional – the case, date and text are read from it automatically)<input type="file" accept="application/pdf,.pdf" id="aoFile"></label><label>Case number<input type="text" list="sbCL2" id="aoCase" placeholder="e.g. WP/2725/2025"></label><label>Order date<input type="date" id="aoDate"></label><label>Type<select id="aoKind"><option value="I">Interim order</option><option value="F">Final order (case decided)</option><option value="J">Judgment</option></select></label><label>Judges / Coram<input type="text" id="aoJ" placeholder="e.g. Hon’ble Shri Justice …"></label><label class="wide">Short note (what the court said)<textarea id="aoNote" rows="2" placeholder="e.g. Notice issued, returnable on 10/11/2026"></textarea></label><label class="wide">Google Drive / web link to the PDF (optional)<input type="url" id="aoLink" placeholder="https://drive.google.com/…"></label><label class="wide hint"><span><input type="checkbox" id="aoDisp"> This order disposed of the case – mark the case as Disposed on this date</span></label><label><button class="btn solid" id="aoSave">Save order</button></label></div><datalist id="sbCL2">'+caseOptions()+'</datalist><div class="msg" id="aoMsg"></div></div>';
+ h+='<div class="panel"><h2>Attach many downloaded order PDFs at once</h2><p class="hint" style="margin-top:0">Select the order PDFs you downloaded earlier (file names like <i>WP_2725_2025 - 01 - 25-08-2026 - Interim Order (5).pdf</i>). Each one is matched to its order automatically, and an “Open PDF” button appears next to it on this computer.</p><input type="file" id="bulkF" accept="application/pdf,.pdf" multiple><div class="msg" id="bulkMsg"></div></div>';
+ h+='<div class="panel"><h2>Add a new case</h2><div class="form"><label>Case type<select id="ncT">'+to+'</select></label><label>Number<input type="number" id="ncN" min="1"></label><label>Year<input type="number" id="ncY" min="1950" max="2100" value="'+new Date().getFullYear()+'"></label><label>Filed on<input type="date" id="ncF"></label><label class="wide">Petitioner(s)<input type="text" id="ncP"></label><label class="wide">Respondent(s)<input type="text" id="ncR"></label><label>School / college<input type="text" id="ncS"></label><label>School group (for “Filed after”)<input type="text" list="sbBL" id="ncB" placeholder="Choose or type"></label><label>Society is<select id="ncSide"><option>Petitioner</option><option>Respondent</option><option>Both sides</option></select></label><label>Status<select id="ncSt"><option value="0">Pending</option><option value="1">Disposed</option></select></label><label>Next hearing / disposal date<input type="date" id="ncD"></label><label>CNR No. (optional)<input type="text" id="ncC"></label><label><button class="btn solid" id="ncSave">Add case</button></label></div><div class="msg" id="ncMsg"></div></div>';
+ h+='<div class="panel" id="sbUpd"><h2>Update a case’s status or next date</h2><div class="form"><label>Case number<input type="text" list="sbCL2" id="ucC"></label><label>Status<select id="ucSt"><option value="0">Pending</option><option value="1">Disposed</option></select></label><label>Disposal date<input type="date" id="ucDisp"></label><label>Next hearing date<input type="date" id="ucNext"></label><label class="wide">School / branch (used for the “Filed after” timeline)<input type="text" list="sbBL" id="ucBr" placeholder="Choose, or type a new school name"></label><label class="wide">Note<input type="text" id="ucNote" placeholder="e.g. Reply filed by respondent"></label><label><button class="btn solid" id="ucSave">Update case</button></label></div><div class="msg" id="ucMsg"></div></div>';
+ h+='<div class="panel"><h2>Link two cases</h2>'+linkForm('')+'</div>';
+ h+='<div class="panel"><h2>Save &amp; publish</h2><p class="hint" style="margin-top:0">Your additions on this computer: <b id="sbCounts"></b></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn solid" id="pubFull">Download updated blog file</button><button class="btn" id="pubBlog">Download Blogger code</button><button class="btn" id="bkOut">Export backup</button><label class="btn" style="cursor:pointer">Import backup<input type="file" id="bkIn" accept=".json,application/json" style="display:none"></label><button class="btn ghost" id="bkClear">Clear my changes on this computer</button></div><label class="hint" style="display:block;margin-top:8px"><input type="checkbox" id="bkPdf"> Include PDF files in the backup (makes the backup file larger)</label><div class="msg" id="pubMsg"></div><p class="hint">The updated blog file includes every order, case, note, link and Drive link you added, plus the text read from uploaded PDFs. It does not include PDF files from your computer.</p></div>';
+ h+='<datalist id="sbBL">'+BRNAMES.map(function(b){return '<option value="'+E(b)+'">';}).join('')+'</datalist>';
+ m.innerHTML=h;
+ var X=LOC;$('#sbCounts').textContent=X.orders.length+' orders, '+X.cases.length+' cases, '+X.links.length+' links, '+Object.keys(X.edits).length+' status updates, '+Object.keys(X.att).length+' PDFs';
+ var pending=null;
+ $('#aoFile').onchange=function(){var f=this.files[0],msg=$('#aoMsg');if(!f)return;msg.className='msg on';msg.textContent='Reading the PDF…';pending=null;
+  pdfText(f).then(function(r){pending=r;var g=guessFrom(r.text);if(g.c&&!$('#aoCase').value)$('#aoCase').value=g.c;if(g.d&&!$('#aoDate').value)$('#aoDate').value=d2iso(g.d);if(g.k)$('#aoKind').value=g.k;msg.textContent='Read '+r.pages+' page'+(r.pages>1?'s':'')+'.'+(g.c?' Case found: '+g.c+'.':' Please type the case number.')+(g.d?' Date found: '+g.d+'.':'')+' Check the details and click Save.';}).catch(function(){msg.textContent='The PDF will be saved, but its text could not be read here (no internet, or a scanned copy). Fill in the details and click Save.';});};
+ $('#aoSave').onclick=function(){var msg=$('#aoMsg'),c=normC($('#aoCase').value),d=iso2d($('#aoDate').value),f=$('#aoFile').files[0],l=$('#aoLink').value.trim();
+  if(!c){msg.className='msg err on';msg.textContent='Type the case number.';return;}if(!d){msg.className='msg err on';msg.textContent='Choose the order date.';return;}
+  if(!BYC[c]){msg.className='msg err on';msg.textContent=c+' is not in the register yet. Add it under “Add a new case” first.';return;}
+  var o={id:'u'+uid(),c:c,d:d,k:$('#aoKind').value,j:$('#aoJ').value.trim(),note:$('#aoNote').value.trim(),lab:'Added by you',sr:0,t:Date.now()};
+  if(pending){o.txt=pending.text;o.np=pending.pages;}
+  LOC.orders.push(o);if(f||l)LOC.att[o.id]={link:l,file:!!f,name:f?f.name:'',t:Date.now()};
+  if($('#aoDisp').checked){LOC.edits[c]=Object.assign({},LOC.edits[c]||{},{dsp:true,disp:d,st:'Disposed',t:Date.now()});}
+  (f?putFile(o.id,f):Promise.resolve()).then(saveLoc).then(function(){rebuild();stats();toast('Order saved to '+c);go('case',c);});};
+ $('#bulkF').onchange=function(){var fs=Array.prototype.slice.call(this.files),msg=$('#bulkMsg'),ok=0,miss=[];msg.className='msg on';msg.textContent='Matching '+fs.length+' files…';
+  var idx={};ORD.forEach(function(o){if(!o.user)idx[o.c+'#'+o.sr]=o;});
+  var p=Promise.resolve();fs.forEach(function(f){var mm=/^([A-Z]+)_(\d+)_(\d{4})\s*-\s*(\d+)\s*-/.exec(f.name);var o=mm?idx[mm[1]+'/'+(+mm[2])+'/'+mm[3]+'#'+(+mm[4])]:null;if(!o){miss.push(f.name);return;}p=p.then(function(){return putFile(o.id,f);}).then(function(){LOC.att[o.id]=Object.assign({},LOC.att[o.id]||{},{file:true,name:f.name,t:Date.now(),link:(LOC.att[o.id]&&LOC.att[o.id].link)||(EMB.att&&EMB.att[o.id]&&EMB.att[o.id].link)||''});ok++;});});
+  p.then(saveLoc).then(function(){rebuild();msg.textContent=ok+' PDFs attached to their orders.'+(miss.length?' Not matched ('+miss.length+'): '+miss.slice(0,5).join(', ')+(miss.length>5?' …':''):'');});};
+ $('#ncSave').onclick=function(){var msg=$('#ncMsg'),t=$('#ncT').value,n=+$('#ncN').value,y=+$('#ncY').value;if(!n||!y){msg.className='msg err on';msg.textContent='Enter the case number and year.';return;}var id=t+'/'+n+'/'+y;if(BYC[id]){msg.className='msg err on';msg.textContent=id+' is already in the register.';return;}
+  var dsp=$('#ncSt').value==='1',dd=iso2d($('#ncD').value);
+  LOC.cases.push({id:'c'+uid(),c:id,t:t,tf:TF[t],y:y,cnr:$('#ncC').value.trim(),filed:iso2d($('#ncF').value),pet:$('#ncP').value.trim(),res:$('#ncR').value.trim(),school:$('#ncS').value.trim(),br:$('#ncB').value.trim()?[$('#ncB').value.trim()]:[],side:$('#ncSide').value,dsp:dsp,st:dsp?'Disposed':'Pending',disp:dsp?dd:'',next:dsp?'':dd,t:Date.now()});
+  saveLoc().then(function(){rebuild();stats();toast(id+' added');go('case',id);});};
+ $('#ucC').onchange=function(){var c=BYC[normC(this.value)];if(c){$('#ucSt').value=disposed(c)?'1':'0';$('#ucDisp').value=d2iso(c.disp);$('#ucNext').value=d2iso(c.next);$('#ucNote').value=c.note||'';$('#ucBr').value=c.br.join(' | ');}};
+ $('#ucSave').onclick=function(){var msg=$('#ucMsg'),c=normC($('#ucC').value);if(!BYC[c]){msg.className='msg err on';msg.textContent='Choose a case from the list.';return;}var dsp=$('#ucSt').value==='1';
+  LOC.edits[c]={dsp:dsp,st:dsp?'Disposed':'Pending',disp:dsp?iso2d($('#ucDisp').value):'',next:iso2d($('#ucNext').value),note:$('#ucNote').value.trim(),br:$('#ucBr').value.split('|').map(function(x){return x.trim();}).filter(Boolean).join('|'),t:Date.now()};
+  if(!dsp)LOC.edits[c].disp='';saveLoc().then(function(){rebuild();stats();msg.className='msg on';msg.textContent=c+' updated.';});};
+ $('#pubFull').onclick=function(){publish(true);};$('#pubBlog').onclick=function(){publish(false);};
+ $('#bkOut').onclick=function(){var inc=$('#bkPdf').checked,out={app:'sbcr',v:1,extra:LOC,files:{}};
+  (inc?fileKeys().then(function(ks){return Promise.all((ks||[]).map(function(k){return getFile(k).then(function(b){return new Promise(function(r){var fr=new FileReader();fr.onload=function(){out.files[k]=fr.result;r();};fr.readAsDataURL(b);});});}));}):Promise.resolve()).then(function(){download('ShahBabu_Register_Backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(out),'application/json');});};
+ $('#bkIn').onchange=function(){var f=this.files[0],msg=$('#pubMsg');if(!f)return;f.text().then(function(t){var d=JSON.parse(t);if(d.app!=='sbcr')throw new Error('x');LOC=normX(mergeX(LOC,normX(d.extra)));var ks=Object.keys(d.files||{});return Promise.all(ks.map(function(k){return fetch(d.files[k]).then(function(r){return r.blob();}).then(function(b){return putFile(k,b);});})).then(saveLoc);}).then(function(){rebuild();stats();render();toast('Backup imported');}).catch(function(){msg.className='msg err on';msg.textContent='That file is not a backup from this register.';});};
+ $('#bkClear').onclick=function(){if(!confirmBox())return;LOC=emptyX();saveLoc().then(function(){rebuild();stats();render();toast('Your changes on this computer were cleared');});};
+}
+function confirmBox(){var b=$('#bkClear');if(b.getAttribute('data-sure')){return true;}b.setAttribute('data-sure','1');b.textContent='Click again to confirm – this cannot be undone';setTimeout(function(){b.removeAttribute('data-sure');b.textContent='Clear my changes on this computer';},5000);return false;}
+function download(name,data,type){var b=new Blob([data],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},30000);}
+function publish(full){
+ var X=mergeX(EMB,LOC),att={};for(var k in X.att){var a=X.att[k];if(a.link)att[k]={link:a.link,file:false,t:a.t};}X.att=att;X.pub=new Date().toISOString();
+ var json=JSON.stringify(X).replace(/</g,'\\u003c');
+ var sty=document.getElementById('sbcr-style'),base=document.getElementById('sbcr-base'),app=document.getElementById('sbcr-app');
+ if(!sty||!base||!app){toast('Could not find the blog code on this page.');return;}
+ var parts=sty.outerHTML+'\n<div id="sbcr"></div>\n'+base.outerHTML+'\n'+(full&&document.getElementById('sbcr-pdfs')?document.getElementById('sbcr-pdfs').outerHTML+'\n':'')+'<script type="application/json" id="sbcr-extra">'+json+'</scr'+'ipt>\n'+app.outerHTML;
+ var html=full?'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShahBabu Court Case Register</title><style>body{margin:0;background:#f5efe4}@media (prefers-color-scheme:dark){body{background:#16120e}}</style></head><body>\n'+parts+'\n</body></html>':parts;
+ download(full?'ShahBabu_Court_Register.html':'ShahBabu_Court_Register_Blogger_Code.html',html,'text/html');
+ var msg=$('#pubMsg');if(msg){msg.className='msg on';msg.textContent=full?'Downloaded. Open it to check, then upload it in place of the old file.':'Downloaded. Open it in Notepad, copy everything, and paste it into your Blogger post in HTML view (replace the old code).';}
+}
+
+function addLink(form){var a=normC($('.lA',form).value),b=normC($('.lB',form).value),r=$('.lR',form).value,n=$('.lN',form).value.trim(),msg=form.nextElementSibling.nextElementSibling;
+ if(!a||!b||a===b){msg.className='msg err on';msg.textContent='Enter two different case numbers.';return;}
+ if(!BYC[a]&&!BYC[b]){msg.className='msg err on';msg.textContent='At least one of the two cases must be in this register.';return;}
+ LOC.links.push({id:'l'+uid(),a:a,b:b,rel:r,note:n,t:Date.now()});saveLoc().then(function(){rebuild();render();toast('Linked '+a+' and '+b);});}
+function delItem(id){LOC.del.push(id);LOC.orders=LOC.orders.filter(function(o){return o.id!==id;});LOC.links=LOC.links.filter(function(o){return o.id!==id;});saveLoc().then(function(){rebuild();stats();render();});}
+function editCase(id){go('add',null);setTimeout(function(){var i=$('#ucC');if(i){i.value=id;i.onchange();$('#sbUpd').scrollIntoView({block:'start'});}},30);}
+function addOrderFor(id){go('add',null);setTimeout(function(){var i=$('#aoCase');if(i){i.value=id;$('#sbAddOrder').scrollIntoView({block:'start'});}},30);}
+
+var qT=null;
+ROOT.addEventListener('input',function(e){var t=e.target;
+ if(t.id==='sbQ'){clearTimeout(qT);qT=setTimeout(function(){ST.q=t.value.trim();ST.lim=60;ST.olim=150;var sv=ST.view;if(ST.c){ST.c=null;}render();if(sv)$('#sbQ').focus();},220);return;}
+});
+ROOT.addEventListener('change',function(e){var t=e.target,id=t.id;
+ var map={fYr:'yr',fTy:'ty',fSide:'side',fSort:'sort',fFrom:'from',fTo:'to',fKind:'kind',fBr:'br'};
+ if(map[id]){ST[map[id]]=t.value;ST.lim=60;ST.olim=150;render();}else if(id==='fTxt'){ST.otxt=t.checked;render();}else if(id==='fApp'){ST.app=t.checked;render();}
+});
+ROOT.addEventListener('click',function(e){var t=e.target,el;
+ if((el=t.closest('[data-edit-on]'))){setEdit(true);render();return;}
+ if(t.closest('#sbTheme')){var cur=ROOT.getAttribute('data-theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var nxt=cur==='dark'?'light':'dark';ROOT.setAttribute('data-theme',nxt);lsSet('sbcr-theme',nxt);return;}
+ if(t.closest('#sbEdit')){setEdit(!EDIT);render();return;}
+ if((el=t.closest('[data-read]'))){readOrder(el.getAttribute('data-read'));return;}
+ if((el=t.closest('[data-dlpdf]'))){dlPdf(el.getAttribute('data-dlpdf'));return;}if((el=t.closest('[data-pdf]'))){openPdf(el.getAttribute('data-pdf'));return;}
+ if((el=t.closest('[data-attach]'))){attachDialog(el.getAttribute('data-attach'));return;}
+ if((el=t.closest('[data-delo]'))){delItem(el.getAttribute('data-delo'));toast('Order deleted');return;}
+ if((el=t.closest('[data-dell]'))){var id=el.getAttribute('data-dell');if(id.charAt(0)==='l')delItem(id);else{LOC.del.push(id);saveLoc().then(function(){rebuild();render();});}toast('Link removed');return;}
+ if((el=t.closest('[data-addlink]'))){addLink(el.closest('[data-linkform]'));return;}
+ if((el=t.closest('[data-addorder]'))){addOrderFor(el.getAttribute('data-addorder'));return;}
+ if((el=t.closest('[data-editcase]'))){editCase(el.getAttribute('data-editcase'));return;}
+ if((el=t.closest('[data-back]'))){if(history.length>1&&/#sb=case/.test(location.hash)){history.back();}else go('cases');return;}
+ if((el=t.closest('[data-case]'))){var ov=t.closest('.ov');if(ov)ov.remove();go('case',el.getAttribute('data-case'));return;}
+ if((el=t.closest('[data-brview]'))){ST.br=el.getAttribute('data-brview');go('after');return;}
+ if((el=t.closest('[data-v]'))){go(el.getAttribute('data-v'));return;}
+ if(t.id==='sbMore'){ST.lim+=60;render();return;}
+ if(t.id==='sbMoreO'){ST.olim+=150;render();return;}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var ov=$('.ov');if(ov)ov.remove();}});
+window.addEventListener('popstate',fromHash);
+
+shell();var th=lsGet('sbcr-theme');if(th)ROOT.setAttribute('data-theme',th);
+var em=lsGet('sbcr-edit');setEdit(em==null?location.protocol==='file:':em==='1');
+var baseEl=document.getElementById('sbcr-base');
+window.SB_RELOAD=function(){var syncEl=document.getElementById("sbSyncBar");if(syncEl&&window.SB_META){syncEl.innerHTML=sbSyncHtml(window.SB_META);}var raw=document.getElementById("sbcr-base").textContent.trim();if(!raw)return;gunzipB64(raw).then(function(s){BASE=JSON.parse(s);TXT=BASE.texts;TXTL=TXT.map(function(x){return x.toLowerCase();});try{var ex=document.getElementById("sbcr-extra");EMB=normX(ex?JSON.parse(ex.textContent||"{}"):{});}catch(e){EMB=emptyX();}rebuild();stats();render();});};
+if(!baseEl.textContent.trim()){$("#sbMain").innerHTML="<div class=\"empty\">Loading latest court records…</div>";if(window.__SB_PENDING_FEED){window.__sbFeedCb(window.__SB_PENDING_FEED);}}else
+gunzipB64(baseEl.textContent.trim()).then(function(s){BASE=JSON.parse(s);TXT=BASE.texts;TXTL=TXT.map(function(x){return x.toLowerCase();});
+ try{var ex=document.getElementById('sbcr-extra');EMB=normX(ex?JSON.parse(ex.textContent||'{}'):{});}catch(e){EMB=emptyX();}
+ return idb();}).then(function(d){DB=d;return dbOp('kv','readonly',function(s){return s.get('extra');});}).then(function(v){
+ try{LOC=normX(v?JSON.parse(v):(lsGet('sbcr-extra-backup')?JSON.parse(lsGet('sbcr-extra-backup')):{}));}catch(e){LOC=emptyX();}
+ rebuild();stats();$('#sbQ').addEventListener('keydown',function(e){if(e.key==='Enter')this.blur();});fromHash();
+}).catch(function(err){$('#sbMain').innerHTML='<div class="empty">'+E(err&&err.message||'Could not load the register.')+'</div>';});
+})();
+</script>

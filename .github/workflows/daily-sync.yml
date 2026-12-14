@@ -1,0 +1,41 @@
+name: Daily Nagpur Bench Court Sync
+
+on:
+  schedule:
+    # 08:00 AM IST (02:30 UTC) and 08:00 PM IST (14:30 UTC) daily
+    - cron: '30 2 * * *'
+    - cron: '30 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync Bombay High Court (Nagpur Bench)
+        run: node scripts/sync-court.mjs
+
+      - name: Rebuild GitHub Pages site & Blogger feed
+        run: node scripts/build-blog.mjs
+
+      - name: Commit and push updates
+        run: |
+          git config user.name "ShahBabu Court Sync Bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          git add data/register.json data/pdf-map.json docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-sync Nagpur Bench court register ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          else
+            echo "No changes to commit."
+          fi
