@@ -2,9 +2,16 @@ name: Daily Nagpur Bench Court Sync
 
 on:
   schedule:
-    # 08:00 AM IST (02:30 UTC) and 08:00 PM IST (14:30 UTC) daily
-    - cron: '30 2 * * *'
-    - cron: '30 14 * * *'
+    # Off-peak minutes so GitHub Actions cron doesn't drop/delay:
+    # ~07:47 AM IST (02:17 UTC), ~07:47 PM IST (14:17 UTC), ~10:17 PM IST (16:47 UTC)
+    - cron: '17 2 * * *'
+    - cron: '17 14 * * *'
+    - cron: '47 16 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-sync.yml'
+      - 'scripts/**'
   workflow_dispatch:
 
 permissions:
