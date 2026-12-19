@@ -213,6 +213,23 @@ const cssInner = styleTag.replace(/^<style[^>]*>/, '').replace(/<\/style>$/, '')
 const loaderInner = loaderScript.replace(/^<script>/, '').replace(/<\/script>$/, '');
 const appInner = appTag.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '');
 
+const escXml = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const seoCaseItems = (register.cases || []).map(c =>
+  `<li><b>${escXml(c.c)}</b> (${escXml(c.tf || c.t || '')}) - ${escXml(c.dsp ? 'Disposed' : 'Pending')}${c.school ? ' - ' + escXml(c.school) : ''}</li>`
+).join('');
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'ShahBabu Court Case Register',
+  alternateName: ['ShahBabu Education Society Patur High Court Register', 'ShahBabu Court Register'],
+  url: 'https://shahbabucourtregister.blogspot.com/',
+  description: 'High Court Case Register for ShahBabu Education Society, Patur at Bombay High Court, Nagpur Bench. Live case status, daily causelist, judgments and order PDFs.',
+  publisher: {
+    '@type': 'Organization',
+    name: 'ShahBabu Education Society, Patur'
+  }
+}).replace(/</g, '\\u003c');
+
 const bloggerThemeXml = `<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
 <html b:version='2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
@@ -220,6 +237,14 @@ const bloggerThemeXml = `<?xml version="1.0" encoding="UTF-8" ?>
   <meta charset='utf-8'/>
   <meta content='width=device-width,initial-scale=1' name='viewport'/>
   <title><data:blog.pageTitle/></title>
+  <meta content='index, follow' name='robots'/>
+  <meta content='ShahBabu Education Society, Patur - High Court Case Register (Bombay High Court, Nagpur Bench). Live case status, daily causelist, judgments and downloadable order PDFs.' name='description'/>
+  <meta content='ShahBabu Court Case Register, ShahBabu Education Society Patur, Bombay High Court Nagpur Bench, Court Case Status, High Court Orders' name='keywords'/>
+  <meta content='ShahBabu Court Case Register - Bombay High Court (Nagpur Bench)' property='og:title'/>
+  <meta content='Live High Court case status, daily Nagpur Bench causelist, judgments, and order PDFs for ShahBabu Education Society, Patur.' property='og:description'/>
+  <meta content='website' property='og:type'/>
+  <link href='https://shahbabucourtregister.blogspot.com/' rel='canonical'/>
+  <script type='application/ld+json'>${jsonLd}</script>
   <b:skin><![CDATA[
     body{margin:0;background:#f5efe4}
     @media (prefers-color-scheme:dark){body{background:#16120e}}
@@ -228,6 +253,12 @@ const bloggerThemeXml = `<?xml version="1.0" encoding="UTF-8" ?>
 </head>
 <body>
   <div id='sbcr'></div>
+  <noscript>
+    <h1>ShahBabu Education Society, Patur - High Court Case Register (Bombay High Court, Nagpur Bench)</h1>
+    <p>Live register of Writ Petitions, Contempt Petitions, Civil Applications, daily causelist, judgments, and downloadable order PDFs for ShahBabu Education Society, Patur at Bombay High Court, Nagpur Bench.</p>
+    <h2>Registered Cases and Petitions</h2>
+    <ul>${seoCaseItems}</ul>
+  </noscript>
   <div style='display:none'>
     <b:section id='main' showaddelement='no'/>
   </div>
